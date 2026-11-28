@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>환율 기초 · 달러의 가격표</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@600&family=Noto+Sans+KR:wght@500;900&display=block" rel="stylesheet">
+<style>
+/* 스타일: 문구점 가격표 — 크림색 종이 보드, 크라프트 꼬리표, 빨간 도장, 숫자는 고정폭 글꼴.
+   구조: 큰 '월드'(2240×5920) 위에 1080×1920 칸 5개를 두고, 카메라가 칸 사이를 날아다닌다.
+   z1 훅·끝(같은 칸으로 돌아와 루프) / z2 가격표 / z3 같은 돈·줄어든 달러·원화 가치 / z4 직구·여행 / z5 수출 */
+:root{--paper:#F4EDE1;--board:#CDBB9E;--ink:#1E1B18;--red:#E0412B;--kraft:#D8B48A;--kraft2:#8A6A45;--green:#2F7D5B;--green2:#1F5A40;--blue:#2B59C3;--blue2:#1C3E8C;--dim:#8C8378}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--ink);overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--board);font-family:'Noto Sans KR',sans-serif;color:var(--ink)}
+#world{position:absolute;left:0;top:0;width:2240px;height:5920px}
+.zone{position:absolute;width:1080px;height:1920px;overflow:hidden;background:var(--paper);
+  background-image:radial-gradient(rgba(30,27,24,.13) 3px,transparent 3.5px);background-size:54px 54px;background-position:27px 27px}
+.a{position:absolute}
+.el{position:absolute;opacity:0;transform-origin:50% 50%}
+.big{font-family:'Black Han Sans',sans-serif;font-weight:400;line-height:1;white-space:nowrap}
+.mono{font-family:'IBM Plex Mono',monospace;font-weight:600}
+.center{left:0;width:1080px;text-align:center}
+/* z1 */
+#h1{top:300px;font-size:250px;transform-origin:50% 60%}
+#up{display:inline-block;color:var(--red);margin-left:24px}
+#h1b{top:630px;font-size:92px;font-weight:900}
+.coin{border-radius:50%;background:var(--blue);border:18px solid var(--blue2);color:var(--paper);text-align:center;
+  box-shadow:inset 0 -18px 0 rgba(0,0,0,.18),0 18px 0 rgba(30,27,24,.18)}
+#coin{left:370px;top:800px;width:340px;height:340px;font:400 210px/300px 'Black Han Sans',sans-serif;opacity:1}
+#q{left:740px;top:840px;font-size:200px;color:var(--red)}
+#endWon{top:1185px;font-size:170px}
+#endWon b{color:var(--blue);font-weight:400}
+#endWon i{color:var(--red);font-style:normal}
+/* z2 가격표 */
+#string{left:539px;top:0;width:4px;height:700px;background:var(--ink)}
+#tag{left:150px;top:640px;width:780px;height:560px;background:var(--kraft);border:10px solid var(--kraft2);border-radius:40px;
+  transform-origin:390px 60px;box-shadow:0 26px 0 rgba(30,27,24,.16)}
+#hole{left:362px;top:30px;width:56px;height:56px;border-radius:50%;background:var(--paper);border:8px solid var(--kraft2)}
+#t1{top:120px;left:0;width:760px;text-align:center;font-size:76px;font-weight:900}
+#win{top:230px;left:0;width:760px;height:210px;overflow:hidden}
+#roll div{height:210px;text-align:center;font-size:180px;line-height:210px}
+#roll small{font:900 86px 'Noto Sans KR',sans-serif;margin-left:10px}
+#n1500{color:var(--red)}
+#stamp{left:250px;top:450px;font-size:100px;color:var(--red);border:10px solid var(--red);border-radius:18px;padding:12px 26px 4px;background:rgba(244,237,225,.55)}
+/* z3 같은 돈 */
+.cn{position:absolute;left:0;width:300px;height:84px;border-radius:50%;background:var(--blue);border:10px solid var(--blue2)}
+#pile{left:390px;top:250px;width:300px;height:320px}
+#same{top:590px;font-size:104px}
+.row{position:absolute;left:0;width:1080px;height:80px}
+.rl{position:absolute;left:70px;top:14px;font-size:44px;color:var(--dim)}
+.bill{position:absolute;top:0;width:104px;height:62px;border-radius:7px;background:var(--green);border:5px solid var(--green2);
+  color:var(--paper);font:600 34px/52px 'IBM Plex Mono',monospace;text-align:center;opacity:0}
+.ghost{position:absolute;top:0;width:104px;height:62px;border-radius:7px;border:5px dashed var(--dim);opacity:0}
+#rowA{top:860px}#rowB{top:1060px}
+#inv{left:0;top:0;width:1080px;height:1920px;background:var(--ink);opacity:0}
+#wv{top:600px;font-size:200px;color:var(--paper)}
+#wdown{top:860px;font-size:330px;color:var(--red)}
+/* z4 직구·여행 */
+#box{left:110px;top:470px;width:400px;height:300px;background:var(--kraft);border:10px solid var(--kraft2);border-radius:14px}
+#box::before{content:"";position:absolute;left:0;right:0;top:86px;height:10px;background:var(--kraft2)}
+#box::after{content:"";position:absolute;left:160px;top:-10px;width:60px;height:300px;background:rgba(43,89,195,.55)}
+#ticket{left:520px;top:900px;width:470px;height:250px;background:#fff;border:10px solid var(--ink);border-radius:22px}
+#ticket::before{content:"";position:absolute;left:130px;top:12px;bottom:12px;border-left:8px dashed var(--dim)}
+#ticket svg{position:absolute;left:190px;top:30px}
+.ptag{position:absolute;width:150px;height:96px;background:var(--red);border-radius:16px 48px 48px 16px;color:var(--paper);
+  font:400 66px/96px 'Black Han Sans',sans-serif;text-align:center;opacity:0}
+.ptag.g{background:var(--green)}
+#tagA{left:420px;top:390px}
+#tagB{left:850px;top:820px}
+/* z5 수출 */
+#sea{left:0;top:1120px;width:1080px;height:800px;background:var(--blue)}
+#waves{left:-240px;top:1060px;width:1560px;height:90px}
+#ship{left:150px;top:690px;width:780px;height:460px}
+#tagC{left:640px;top:470px;width:190px}
+#grain{position:absolute;inset:0;pointer-events:none;z-index:60;opacity:.06;background-image:radial-gradient(#000 1px,transparent 1.4px);background-size:5px 5px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <div class="zone" id="z1" style="left:0;top:0">
+      <div class="a big center" id="h1">환율<span id="up">↑</span></div>
+      <div class="el center" id="h1b">그런데 내 돈은?</div>
+      <div class="a coin" id="coin">₩</div>
+      <div class="el big" id="q">?</div>
+      <div class="el big center" id="endWon"><b>원화</b> <i>↓</i></div>
+    </div>
+
+    <div class="zone" id="z2" style="left:0;top:2000px">
+      <div class="a" id="string"></div>
+      <div class="a" id="tag">
+        <div class="a" id="hole"></div>
+        <div class="a" id="t1">1달러 =</div>
+        <div class="a" id="win"><div id="roll"><div class="mono" id="n1300">1,300<small>원</small></div><div class="mono" id="n1500">1,500<small>원</small></div></div></div>
+        <div class="el big" id="stamp">+200원</div>
+      </div>
+    </div>
+
+    <div class="zone" id="z3" style="left:1160px;top:2000px">
+      <div class="el" id="pile">
+        <div class="cn" style="top:220px"></div><div class="cn" style="top:170px"></div><div class="cn" style="top:120px"></div>
+        <div class="cn" style="top:70px"></div><div class="cn" style="top:20px"></div>
+      </div>
+      <div class="el big center" id="same">같은 돈</div>
+      <div class="row" id="rowA"><div class="el rl mono" id="rlA">1,300</div></div>
+      <div class="row" id="rowB"><div class="el rl mono" id="rlB">1,500</div><div class="ghost" id="ghost" style="left:898px"></div></div>
+      <div class="a" id="inv">
+        <div class="el big center" id="wv">원화 가치</div>
+        <div class="el big center" id="wdown">↓</div>
+      </div>
+    </div>
+
+    <div class="zone" id="z4" style="left:1160px;top:4000px">
+      <div class="el" id="box"></div>
+      <div class="ptag" id="tagA">₩↑</div>
+      <div class="el" id="ticket">
+        <svg width="220" height="190" viewBox="0 0 100 100"><path fill="#1E1B18" d="M50 6c4 0 6 4 6 10v22l38 22v9l-38-11v22l11 8v7l-17-5-17 5v-7l11-8V58L6 69v-9l38-22V16c0-6 2-10 6-10z" transform="rotate(90 50 50)"/></svg>
+      </div>
+      <div class="ptag" id="tagB">₩↑</div>
+    </div>
+
+    <div class="zone" id="z5" style="left:0;top:4000px">
+      <div class="a" id="sea"></div>
+      <svg class="a" id="waves" viewBox="0 0 1560 90" preserveAspectRatio="none">
+        <path fill="#2B59C3" d="M0 60 Q60 10 120 60 T240 60 T360 60 T480 60 T600 60 T720 60 T840 60 T960 60 T1080 60 T1200 60 T1320 60 T1440 60 T1560 60 V90 H0Z"/>
+      </svg>
+      <svg class="el" id="ship" viewBox="0 0 780 460">
+        <rect x="120" y="150" width="120" height="110" fill="#E0412B" stroke="#1E1B18" stroke-width="8"/>
+        <rect x="250" y="150" width="120" height="110" fill="#2F7D5B" stroke="#1E1B18" stroke-width="8"/>
+        <rect x="380" y="150" width="120" height="110" fill="#D8B48A" stroke="#1E1B18" stroke-width="8"/>
+        <rect x="185" y="40" width="120" height="110" fill="#2F7D5B" stroke="#1E1B18" stroke-width="8"/>
+        <rect x="315" y="40" width="120" height="110" fill="#E0412B" stroke="#1E1B18" stroke-width="8"/>
+        <rect x="540" y="90" width="110" height="170" fill="#F4EDE1" stroke="#1E1B18" stroke-width="8"/>
+        <rect x="560" y="115" width="70" height="34" fill="#2B59C3"/>
+        <path d="M40 260 H740 L670 400 H110 Z" fill="#1E1B18"/>
+        <rect x="110" y="300" width="560" height="16" fill="#F4EDE1"/>
+      </svg>
+      <div class="ptag g" id="tagC">$↓</div>
+    </div>
+  </div>
+  <div id="grain"></div>
+</div>
+
+<script src="../../engine/kit/kit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const { clamp, lerp, prog } = KIT, E = KIT.ease;
+const cam = KIT.camera($("world"), { drift: 3 });
+let T = {};
+
+// 지폐 14장(위 7장, 아래 7장) 만들기
+const bills = { A: [], B: [] };
+for (const r of ["A", "B"]) for (let i = 0; i < 7; i++) {
+  const b = document.createElement("div");
+  b.className = "bill"; b.textContent = "$"; b.style.left = (226 + i * 112) + "px";
+  $("row" + r).appendChild(b); bills[r].push(b);
+}
+
+const set = (el, o, tr) => { el.style.opacity = o; el.style.transform = tr || "none"; };
+const inOut = (t, t0, t1, d = .22) => prog(t, t0, d) * (t1 === undefined ? 1 : 1 - prog(t, t1, d));
+const popS = (t, t0, d = .4, from = .5) => lerp(from, 1, E.outBack(prog(t, t0, d)));
+const kick = (t, t0, amp, k = 2.4, w = 7) => t < t0 ? 0 : amp * Math.exp(-k * (t - t0)) * Math.sin(w * (t - t0));
+const mono = kf => { for (let i = 1; i < kf.length; i++) if (kf[i].t <= kf[i - 1].t) kf[i].t = kf[i - 1].t + .05; return kf; };
+
+KIT.scene({
+  cues: [
+    { text: "환율이 올랐대요. 그런데 왜 내 돈이 약해졌다는 걸까요?", start: 0.0 },
+    { text: "환율은 1달러를 사려면 원화가 얼마 필요한지 적어 둔 가격표예요.", start: 4.2 },
+    { text: "그 가격표가 1,300원에서 1,500원으로 바뀌었다고 해 볼게요.", start: 9.0 },
+    { text: "똑같은 1달러인데, 이제 200원을 더 내야 해요.", start: 13.6 },
+    { text: "숫자는 커졌지만, 같은 돈으로 바꿀 수 있는 달러는 줄었어요.", start: 17.6 },
+    { text: "그래서 환율이 오르면, 원화의 가치는 내려가요.", start: 22.2 },
+    { text: "해외 직구도, 여행 경비도 같이 비싸지는 이유예요.", start: 26.0 },
+    { text: "반대로 수출하는 회사는, 같은 물건을 외국에서 더 싸게 팔 수 있어요.", start: 29.8 },
+    { text: "환율은 달러의 가격표. 가격표가 오르면, 원화는 내려가요.", start: 35.0 },
+  ],
+  duration: 42,
+  tail: 2.0,
+  bgm: null,
+  fonts: ["400 40px 'Black Han Sans'", "900 40px 'Noto Sans KR'", "600 40px 'IBM Plex Mono'"],
+  captions: { y: 1462, size: 56, color: "#F4EDE1", hi: "#F2B134", font: "'Noto Sans KR',sans-serif", weight: 900, box: "rgba(30,27,24,.94)", maxChars: 11 },
+
+  build(K) {
+    T = {
+      up: K.word(0, "올랐대요"), but: K.word(0, "그런데"), weak: K.word(0, "약해졌다는"),
+      c1: K.cue(1), tag: K.word(1, "가격표예요"),
+      n1300: K.word(2, "1,300원에서"), n1500: K.word(2, "1,500원으로"),
+      s200: K.word(3, "200원을"),
+      c4: K.cue(4), same: K.word(4, "같은"), swap: K.word(4, "바꿀"), fewer: K.word(4, "줄었어요"),
+      won: K.word(5, "원화의"), down: K.word(5, "내려가요"),
+      c6: K.cue(6), jik: K.word(6, "직구도"), trip: K.word(6, "여행"),
+      c7: K.cue(7), ex: K.word(7, "수출하는"), cheap: K.word(7, "싸게"),
+      c8: K.cue(8), end2: K.word(8, "원화는"), end: K.duration,
+    };
+    cam.shake = [];
+    cam.addShake(T.s200, .35, 16);
+    cam.addShake(T.down, .45, 14);
+    cam.set(mono([
+      { t: 0, x: 540, y: 960, zoom: 1 },
+      { t: T.c1 - .3, x: 540, y: 960, zoom: 1.06, ease: "linear" },
+      { t: T.c1 + .45, x: 540, y: 2960, zoom: 1, ease: "inOutCubic" },        // 가격표 칸으로
+      { t: T.tag, x: 540, y: 2960, zoom: 1 },
+      { t: T.tag + .5, x: 540, y: 2930, zoom: 1.1, ease: "outCubic" },       // 푸시인
+      { t: T.n1500 - .1, x: 540, y: 2930, zoom: 1.1 },
+      { t: T.n1500 + .4, x: 540, y: 2990, zoom: 1.2, ease: "outCubic" },     // 숫자 쪽으로 더
+      { t: T.c4 - .3, x: 540, y: 2990, zoom: 1.2 },
+      { t: T.c4 + .45, x: 1700, y: 2960, zoom: 1, ease: "inOutCubic" },      // 옆 칸으로 팬
+      { t: T.won, x: 1700, y: 2960, zoom: 1 },
+      { t: T.won + .6, x: 1700, y: 2990, zoom: 1.12, ease: "outCubic" },
+      { t: T.c6 - .1, x: 1700, y: 2990, zoom: 1.12 },
+      { t: T.c6 + .42, x: 1700, y: 4960, zoom: 1, ease: "inOutCubic" },      // 아래 칸으로
+      { t: T.c7 - .2, x: 1700, y: 4960, zoom: 1.04, ease: "linear" },
+      { t: T.c7 + .3, x: 540, y: 4960, zoom: 1, ease: "inOutExpo" },         // 휩팬
+      { t: T.c8 - .3, x: 540, y: 4960, zoom: 1.05, ease: "linear" },
+      { t: T.c8 + .45, x: 540, y: 2960, zoom: .42, ease: "inOutCubic" },     // 줌아웃하며 위로
+      { t: T.c8 + 1.1, x: 540, y: 960, zoom: 1, ease: "inOutCubic" },        // 첫 칸으로 돌아와 루프
+      { t: T.end, x: 540, y: 960, zoom: 1.04, ease: "linear" },
+    ]));
+    K.sfx(T.up - .03, "pop", .8);
+    K.sfx(T.weak, "swish", .6);
+    K.sfx(T.c1 - .3, "whoosh", .8);
+    K.sfx(T.c1 + .5, "thud", .5);
+    K.sfx(T.n1500 - .05, "tick", .9); K.sfx(T.n1500 + .12, "tick", .9);
+    K.sfx(T.s200 - .03, "thud", 1);
+    K.sfx(T.c4 - .3, "whoosh", .8);
+    K.sfx(T.fewer, "swish", .8);
+    K.sfx(T.down - .03, "boom", .9);
+    K.sfx(T.c6 - .12, "whoosh", .8);
+    K.sfx(T.jik - .03, "pop", .7); K.sfx(T.trip - .03, "pop", .7);
+    K.sfx(T.c7 - .2, "swish", .9);
+    K.sfx(T.cheap - .03, "pop", .8);
+    K.sfx(T.c8 - .3, "whoosh", .9);
+    K.sfx(T.end2 - .03, "ding", .8);
+  },
+
+  draw(t) {
+    cam.apply(t);
+    // z1 훅: 첫 프레임부터 '환율 ↑' + 동전. '약해졌다는'에서 동전이 쪼그라든다
+    const upP = prog(t, T.up - .05, .45);
+    $("up").style.transform = `translateY(${-70 * Math.sin(Math.PI * upP)}px) scale(${1 + .25 * Math.sin(Math.PI * upP)})`;
+    $("h1").style.transform = `scale(${1 + .015 * Math.sin(t * 2.2)})`;
+    set($("h1b"), inOut(t, T.but - .05, T.c1 + .3), `translateY(${lerp(30, 0, E.outCubic(prog(t, T.but - .05, .35)))}px)`);
+    const dp = E.outBack(prog(t, T.weak, .5));
+    const bob = Math.sin(t * 3) * 10 * (1 - prog(t, T.weak, .3));
+    $("coin").style.transform = `translateY(${bob + lerp(0, 70, dp)}px) rotate(${kick(t, T.weak, 10, 3, 9)}deg) scale(${lerp(1, .62, dp)})`;
+    $("coin").style.filter = `saturate(${lerp(1, .45, clamp(dp))})`;
+    set($("q"), inOut(t, T.weak + .15, T.c1 + .3), `scale(${popS(t, T.weak + .15, .4, .3)}) rotate(${kick(t, T.weak + .15, 14, 3, 8)}deg)`);
+    set($("endWon"), prog(t, T.end2 - .05, .15), `translateY(${lerp(50, 0, E.outBack(prog(t, T.end2 - .05, .45)))}px) scale(${popS(t, T.end2 - .05, .45, .7)})`);
+
+    // z2 가격표: 떨어져 내려와 흔들리고, 숫자가 굴러 바뀌고, 도장이 찍힌다
+    const tin = T.c1 + .12;
+    const ty = lerp(-900, 0, E.outBack(prog(t, tin, .6)));
+    const ang = kick(t, tin + .3, 7, 1.6, 5) + kick(t, T.n1500, 3, 2.5, 6) + kick(t, T.s200, 5, 2.2, 7);
+    $("tag").style.transform = `translateY(${ty}px) rotate(${ang}deg)`;
+    $("string").style.height = Math.max(0, 700 + ty) + "px";
+    $("n1300").style.transform = `scale(${1 + .08 * Math.sin(Math.PI * prog(t, T.n1300, .35))})`;
+    $("roll").style.transform = `translateY(${-210 * E.outCubic(prog(t, T.n1500 - .08, .5))}px)`;
+    const sp = prog(t, T.s200 - .04, .2);
+    set($("stamp"), prog(t, T.s200 - .04, .06), `rotate(-12deg) scale(${lerp(2.4, 1, E.inQuad(sp))})`);
+
+    // z3 같은 돈 → 바꿀 수 있는 달러가 7장에서 6장으로 → 원화 가치 ↓
+    const t3 = T.c4 + .25;
+    set($("pile"), prog(t, t3, .2), `translateY(${lerp(300, 0, E.outBack(prog(t, t3, .5)))}px)`);
+    set($("same"), prog(t, T.same - .05, .15), `scale(${popS(t, T.same - .05, .35, .6)})`);
+    set($("rlA"), prog(t, t3 + .3, .2));
+    set($("rlB"), prog(t, T.swap - .05, .2));
+    bills.A.forEach((b, i) => set(b, prog(t, t3 + .35 + i * .06, .12), `scale(${popS(t, t3 + .35 + i * .06, .3, .4)})`));
+    bills.B.forEach((b, i) => {
+      const t0 = T.swap - .05 + i * .06;
+      if (i < 6) return set(b, prog(t, t0, .12), `scale(${popS(t, t0, .3, .4)})`);
+      const f = E.inCubic(prog(t, T.fewer, .5));
+      set(b, prog(t, t0, .12) * (1 - f), `translate(${160 * f}px,${-320 * f}px) rotate(${40 * f}deg) scale(${popS(t, t0, .3, .4)})`);
+    });
+    set($("ghost"), prog(t, T.fewer + .1, .25));
+    const ip = E.inOutCubic(prog(t, T.won - .08, .45));
+    $("inv").style.opacity = ip > 0 ? 1 : 0;
+    $("inv").style.clipPath = `circle(${ip * 1250}px at 540px 960px)`;
+    set($("wv"), prog(t, T.won + .05, .2), `scale(${popS(t, T.won + .05, .4, .7)})`);
+    set($("wdown"), prog(t, T.down - .05, .1), `translateY(${lerp(-280, 0, E.outBack(prog(t, T.down - .05, .45)))}px)`);
+
+    // z4 직구·여행: 물건이 나오고 빨간 '₩↑' 가격표가 붙는다
+    set($("box"), prog(t, T.jik - .05, .15), `translateY(${lerp(140, 0, E.outBack(prog(t, T.jik - .05, .45)))}px) rotate(-4deg)`);
+    set($("tagA"), prog(t, T.jik + .2, .12), `translateY(${-Math.abs(Math.sin((t - T.jik) * 4)) * 18}px) scale(${popS(t, T.jik + .2, .35, .4)}) rotate(-8deg)`);
+    set($("ticket"), prog(t, T.trip - .05, .15), `translateX(${lerp(520, 0, E.outCubic(prog(t, T.trip - .05, .45)))}px) rotate(5deg)`);
+    set($("tagB"), prog(t, T.trip + .2, .12), `translateY(${-Math.abs(Math.sin((t - T.trip) * 4)) * 18}px) scale(${popS(t, T.trip + .2, .35, .4)}) rotate(6deg)`);
+
+    // z5 수출: 배가 들어오고 초록 '$↓' 가격표
+    $("waves").style.transform = `translateX(${(t * 60) % 240}px)`;
+    const sx = lerp(-1000, 0, E.outCubic(prog(t, T.ex - .15, .9)));
+    set($("ship"), prog(t, T.ex - .15, .1), `translate(${sx}px,${Math.sin(t * 2.2) * 8}px) rotate(${Math.sin(t * 1.7) * 1.2}deg)`);
+    set($("tagC"), prog(t, T.cheap - .05, .12), `translateY(${Math.abs(Math.sin((t - T.cheap) * 4)) * 18}px) scale(${popS(t, T.cheap - .05, .35, .4)}) rotate(-6deg)`);
+  },
+});
+</script>
+</body>
+</html>

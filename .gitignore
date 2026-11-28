@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+models/
+engine/sfx/*.wav
+engine/_locks/
+.claude/
+.agents/
+my_reels/*/
+**/_check/
+*.tmp.wav
