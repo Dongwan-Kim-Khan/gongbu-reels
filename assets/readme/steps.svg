@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">설치 3단계</title>
+  <desc id="desc">1. AI 앱을 열고 모델을 고른다(클로드 코드 Opus 5.5 high, 안티그래비티 Gemini 4 Neon High). 2. 이 레포 주소를 붙여 넣는다. 3. 설치해 줘라고 말한다.</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#D9D0C0"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="300" rx="28" fill="#F3EDE2"/>
+  <rect width="1200" height="300" rx="28" fill="url(#dots)"/>
+  <g font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+    <!-- 1 -->
+    <g transform="translate(56 40)">
+      <rect width="404" height="220" rx="24" fill="#FFFFFF" stroke="#1C1B19" stroke-width="3"/>
+      <circle cx="44" cy="44" r="24" fill="#1C1B19"/>
+      <text x="44" y="53" text-anchor="middle" font-size="26" font-weight="900" fill="#FFFFFF">1</text>
+      <text x="82" y="54" font-size="28" font-weight="900" fill="#1C1B19">AI 앱 열기</text>
+      <rect x="24" y="92" width="356" height="48" rx="12" fill="#1C1B19"/>
+      <circle cx="46" cy="116" r="8" fill="#E07A4F"/>
+      <text x="62" y="124" font-size="21" font-weight="800" fill="#FFFFFF">클로드 코드</text>
+      <text x="364" y="124" text-anchor="end" font-size="20" font-weight="800" fill="#FFB020">Opus 5.5 · high</text>
+      <rect x="24" y="150" width="356" height="48" rx="12" fill="#1C1B19"/>
+      <circle cx="46" cy="174" r="8" fill="#4C8DFF"/>
+      <text x="62" y="182" font-size="21" font-weight="800" fill="#FFFFFF">안티그래비티</text>
+      <text x="364" y="182" text-anchor="end" font-size="20" font-weight="800" fill="#FFB020">Neon · High</text>
+    </g>
+    <path d="M468 150 h22" stroke="#E0442E" stroke-width="5" stroke-linecap="round"/>
+    <!-- 2 -->
+    <g transform="translate(498 40)">
+      <rect width="314" height="220" rx="24" fill="#FFFFFF" stroke="#1C1B19" stroke-width="3"/>
+      <circle cx="44" cy="44" r="24" fill="#1C1B19"/>
+      <text x="44" y="53" text-anchor="middle" font-size="26" font-weight="900" fill="#FFFFFF">2</text>
+      <text x="82" y="54" font-size="28" font-weight="900" fill="#1C1B19">주소 붙여 넣기</text>
+      <rect x="24" y="100" width="266" height="84" rx="14" fill="#F3EDE2" stroke="#1C1B19" stroke-width="2.5"/>
+      <text x="40" y="134" font-size="20" font-weight="700" fill="#3A3833">github.com/</text>
+      <text x="40" y="164" font-size="20" font-weight="800" fill="#1C1B19">…/gongbu-reels</text>
+    </g>
+    <path d="M820 150 h22" stroke="#E0442E" stroke-width="5" stroke-linecap="round"/>
+    <!-- 3 -->
+    <g transform="translate(850 40)">
+      <rect width="294" height="220" rx="24" fill="#E0442E"/>
+      <circle cx="44" cy="44" r="24" fill="#FFFFFF"/>
+      <text x="44" y="53" text-anchor="middle" font-size="26" font-weight="900" fill="#E0442E">3</text>
+      <text x="82" y="54" font-size="28" font-weight="900" fill="#FFFFFF">말하기</text>
+      <path d="M40 98 H254 Q270 98 270 114 V158 Q270 174 254 174 H120 L92 198 L98 174 H40 Q24 174 24 158 V114 Q24 98 40 98 Z" fill="#FFFFFF"/>
+      <text x="147" y="146" text-anchor="middle" font-size="34" font-weight="900" fill="#1C1B19">“설치해 줘”</text>
+    </g>
+  </g>
+</svg>

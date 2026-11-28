@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="372" viewBox="0 0 1200 372" role="img" aria-labelledby="title desc">
+  <title id="title">릴스가 만들어지는 순서</title>
+  <desc id="desc">AI가 자료를 읽고 대본과 화면 코드를 쓴다. 그다음 내 컴퓨터에서 무료 프로그램이 목소리를 만들고(Supertonic), 단어마다 말한 시각을 찾고(faster-whisper), 화면을 찍어 mp4로 합친다(Playwright, FFmpeg).</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#D9D0C0"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="372" rx="28" fill="#F3EDE2"/>
+  <rect width="1200" height="372" rx="28" fill="url(#dots)"/>
+
+  <g font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+    <!-- 묶음 표시 -->
+    <path d="M60 66 V54 H514 V66" fill="none" stroke="#1C1B19" stroke-width="3" stroke-linejoin="round"/>
+    <text x="287" y="40" text-anchor="middle" font-size="24" font-weight="900" fill="#1C1B19">AI가 쓰는 것</text>
+    <path d="M560 66 V54 H1140 V66" fill="none" stroke="#E0442E" stroke-width="3" stroke-linejoin="round"/>
+    <text x="850" y="40" text-anchor="middle" font-size="24" font-weight="900" fill="#E0442E">내 컴퓨터가 하는 것 · 무료</text>
+
+    <!-- 1 자료 -->
+    <g transform="translate(60 86)">
+      <rect width="138" height="170" rx="20" fill="#FFFFFF" stroke="#1C1B19" stroke-width="3"/>
+      <path d="M44 34 H84 L100 50 V108 H44 Z M84 34 V50 H100" fill="none" stroke="#1C1B19" stroke-width="4" stroke-linejoin="round"/>
+      <text x="69" y="142" text-anchor="middle" font-size="24" font-weight="900" fill="#1C1B19">수업 자료</text>
+    </g>
+    <text x="129" y="290" text-anchor="middle" font-size="20" font-weight="700" fill="#3A3833">PDF · 받아쓰기</text>
+
+    <path d="M206 171 h18" stroke="#E0442E" stroke-width="4" stroke-linecap="round"/>
+    <!-- 2 대본 -->
+    <g transform="translate(232 86)">
+      <rect width="138" height="170" rx="20" fill="#1C1B19"/>
+      <path d="M34 44 H104 M34 66 H96 M34 88 H104 M34 110 H82" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+      <text x="69" y="148" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">대본</text>
+    </g>
+    <text x="301" y="290" text-anchor="middle" font-size="20" font-weight="700" fill="#3A3833">훅 + 8~12문장</text>
+
+    <path d="M378 171 h18" stroke="#E0442E" stroke-width="4" stroke-linecap="round"/>
+    <!-- 3 화면 -->
+    <g transform="translate(404 86)">
+      <rect width="110" height="170" rx="20" fill="#1C1B19"/>
+      <circle cx="40" cy="58" r="16" fill="none" stroke="#FFB020" stroke-width="4"/>
+      <rect x="54" y="62" width="30" height="30" rx="4" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+      <path d="M28 112 L44 86 L60 112 Z" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+      <text x="55" y="148" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">화면</text>
+    </g>
+    <text x="459" y="290" text-anchor="middle" font-size="20" font-weight="700" fill="#3A3833">모션 키트</text>
+
+    <path d="M524 171 h28" stroke="#E0442E" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/>
+    <!-- 4 목소리 -->
+    <g transform="translate(560 86)">
+      <rect width="130" height="170" rx="20" fill="#FFFFFF" stroke="#E0442E" stroke-width="3"/>
+      <path d="M33 74 V82 M47 60 V96 M61 48 V108 M75 66 V90 M89 54 V102 M103 72 V84" stroke="#E0442E" stroke-width="6" stroke-linecap="round"/>
+      <text x="65" y="148" text-anchor="middle" font-size="24" font-weight="900" fill="#1C1B19">목소리</text>
+    </g>
+    <text x="625" y="290" text-anchor="middle" font-size="20" font-weight="700" fill="#3A3833">Supertonic</text>
+
+    <path d="M698 171 h18" stroke="#E0442E" stroke-width="4" stroke-linecap="round"/>
+    <!-- 5 단어 시각 -->
+    <g transform="translate(724 86)">
+      <rect width="130" height="170" rx="20" fill="#FFFFFF" stroke="#E0442E" stroke-width="3"/>
+      <rect x="22" y="50" width="86" height="30" rx="7" fill="#1C1B19"/>
+      <text x="65" y="71" text-anchor="middle" font-size="17" font-weight="800" fill="#FFB020">0.42 환율</text>
+      <rect x="30" y="88" width="70" height="26" rx="7" fill="#1C1B19"/>
+      <text x="65" y="107" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">0.98 올랐</text>
+      <text x="65" y="148" text-anchor="middle" font-size="24" font-weight="900" fill="#1C1B19">자막 시각</text>
+    </g>
+    <text x="789" y="290" text-anchor="middle" font-size="20" font-weight="700" fill="#3A3833">Whisper</text>
+
+    <path d="M862 171 h18" stroke="#E0442E" stroke-width="4" stroke-linecap="round"/>
+    <!-- 6 찍고 합치기 -->
+    <g transform="translate(888 86)">
+      <rect width="130" height="170" rx="20" fill="#FFFFFF" stroke="#E0442E" stroke-width="3"/>
+      <rect x="34" y="36" width="26" height="46" rx="5" fill="none" stroke="#1C1B19" stroke-width="4"/>
+      <rect x="52" y="44" width="26" height="46" rx="5" fill="#F3EDE2" stroke="#1C1B19" stroke-width="4"/>
+      <rect x="70" y="52" width="26" height="46" rx="5" fill="#F3EDE2" stroke="#1C1B19" stroke-width="4"/>
+      <text x="65" y="148" text-anchor="middle" font-size="24" font-weight="900" fill="#1C1B19">찍고 합치기</text>
+    </g>
+    <text x="953" y="290" text-anchor="middle" font-size="20" font-weight="700" fill="#3A3833">Playwright</text>
+    <text x="953" y="314" text-anchor="middle" font-size="20" font-weight="700" fill="#3A3833">FFmpeg</text>
+
+    <path d="M1026 171 h18" stroke="#E0442E" stroke-width="4" stroke-linecap="round"/>
+    <!-- 7 결과 -->
+    <g transform="translate(1052 86)">
+      <rect width="88" height="170" rx="20" fill="#E0442E"/>
+      <rect x="20" y="22" width="48" height="84" rx="9" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+      <path d="M38 50 L54 64 L38 78 Z" fill="#FFFFFF"/>
+      <text x="44" y="148" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">mp4</text>
+    </g>
+    <text x="1096" y="290" text-anchor="middle" font-size="20" font-weight="700" fill="#3A3833">세로 영상</text>
+
+    <text x="600" y="346" text-anchor="middle" font-size="20" font-weight="700" fill="#8C8579">글자는 실제로 말한 순간에 떠요 · 장면마다 스타일이 달라요</text>
+  </g>
+</svg>
