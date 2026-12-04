@@ -138,7 +138,11 @@ def audio_args(dur, audio, bgm_file, bgm, sfx, k):
         mix.append(f"[s{j}]")
         k += 1
     if mix:
-        fc.append("".join(mix) + f"amix=inputs={len(mix)}:normalize=0:dropout_transition=0,alimiter=limit=0.95,apad[aout]")
+        # 리미터는 -1.5 dBFS(0.84)에서 막고 자동 레벨(level)은 끈다. alimiter 기본값(level=enabled)은 막은 소리를
+        # 다시 0 dBFS까지 키워서, AAC로 바꾼 뒤 최고점이 0 dB를 넘는다. 앞의 +0.45 dB는 예전 설정
+        # (limit=0.95 + 자동 레벨이 1/0.95배 키움)과 같은 크기를 내려고 넣는다.
+        fc.append("".join(mix) + f"amix=inputs={len(mix)}:normalize=0:dropout_transition=0,"
+                  f"volume=0.45dB,alimiter=limit=0.84:level=disabled,apad[aout]")
     return cmd, fc, mix
 
 
